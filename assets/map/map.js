@@ -20,7 +20,7 @@
   var EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
   var EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   var NS = 'http://www.w3.org/2000/svg';
-  var W = 1600, H = 1000;
+  var W = 1600, H = 1320;
   var HERO_IMG = 'assets/img/BGimage.jpg';
   var BOOK = { x: 0.305, y: 0.654, w: 0.26 };
   var EMAIL = 'mishradebashis727@gmail.com';
@@ -98,13 +98,13 @@
   }
 
   var PLACES = [
-    { id: 'sishu', name: 'Sishu Mandir', sub: 'Dhanupali, Sambalpur', year: 'KG – Class 5', pin: [428, 545], at: [300, 498], seal: 'S',
+    { id: 'sishu', name: 'Sishu Mandir', sub: 'Dhanupali, Sambalpur', year: 'KG – Class 5', pin: [428, 545], at: [290, 592], seal: 'S',
       lead: 'Where it all began, in my home town of Sambalpur.', build: buildSishu },
-    { id: 'jnv', name: 'JNV Sambalpur', sub: 'Class 6 – 12', year: '2009 – 2016', pin: [446, 566], at: [330, 684], seal: 'J',
+    { id: 'jnv', name: 'JNV Sambalpur', sub: 'Class 6 – 12', year: '2009 – 2016', pin: [446, 566], at: [370, 775], seal: 'J',
       lead: 'Seven years at a residential school that taught me independence.', build: buildJnv },
-    { id: 'super30', name: 'OMC Super 30', sub: 'Bhubaneswar', year: '2016 – 2017', pin: [474, 579], at: [615, 482], seal: 'O',
+    { id: 'super30', name: 'OMC Super 30', sub: 'Bhubaneswar', year: '2016 – 2017', pin: [474, 579], at: [585, 612], seal: 'O',
       lead: 'One focused year preparing for the engineering entrance exams.', build: buildSuper30 },
-    { id: 'iter', name: 'ITER, SOA University', sub: 'Bhubaneswar', year: '2017 – 2021', pin: [490, 597], at: [628, 652], seal: 'I',
+    { id: 'iter', name: 'ITER, SOA University', sub: 'Bhubaneswar', year: '2017 – 2021', pin: [490, 597], at: [560, 800], seal: 'I',
       lead: 'Four years of computer science, a first ML internship and a final-year ML app.', build: buildIter },
     { id: 'kanpur', name: 'IIT Kanpur', sub: 'UAV research', year: 'Summer 2019', pin: [345, 420], at: [450, 322], seal: 'K',
       lead: 'Teaching drones to find their own way.', build: function () { return timeline('#experience', 'Research'); } },
@@ -112,11 +112,11 @@
       lead: 'Three years of production code, working from home in Sambalpur.', build: buildNoida },
     { id: 'venice', name: 'Venice', sub: 'Ca’ Foscari University', year: 'Dec 2024 → now', pin: [1233, 273], at: [1340, 244], seal: 'V',
       lead: 'A new chapter in AI and data engineering, by the canals.', build: buildVenice },
-    { id: 'arena', name: 'Hackathon Isle', sub: 'my projects', year: '2025 – 2026', pin: [1212, 652], at: [1212, 652], seal: 'H', island: 7,
+    { id: 'arena', name: 'Hackathon Isle', sub: 'my projects', year: '2025 – 2026', pin: [430, 1170], at: [430, 1170], seal: 'H', island: 7,
       lead: 'Where ideas get built against the clock.', build: buildProjects },
-    { id: 'archive', name: 'Skills Archive', sub: 'tools & certificates', year: 'always growing', pin: [1490, 838], at: [1490, 838], seal: 'A', island: 13,
+    { id: 'archive', name: 'Skills Archive', sub: 'tools & certificates', year: 'always growing', pin: [800, 1178], at: [800, 1178], seal: 'A', island: 13,
       lead: 'Every tool I have learned to wield.', build: buildSkills },
-    { id: 'post', name: 'Post Office', sub: 'get in touch', year: 'your move', pin: [1468, 478], at: [1468, 478], seal: 'P', island: 21,
+    { id: 'post', name: 'Post Office', sub: 'get in touch', year: 'your move', pin: [1170, 1170], at: [1170, 1170], seal: 'P', island: 21,
       lead: 'Every good map ends with an invitation.', build: buildContact }
   ];
   var BY = {}; PLACES.forEach(function (p) { BY[p.id] = p; });
@@ -130,11 +130,9 @@
     ['iter', 'kanpur', [[440, 470]]],
     ['kanpur', 'noida', [[300, 400]]],
     ['noida', 'venice', [[560, 250], [960, 235]], true],
-    ['venice', 'arena', [[1290, 460]]],
-    ['venice', 'post', [[1400, 330]]],
-    ['arena', 'post', [[1350, 560]]],
-    ['arena', 'archive', [[1330, 800]]],
-    ['post', 'archive', [[1545, 650]]]
+    ['venice', 'arena', [[1150, 760], [640, 980]], true],
+    ['arena', 'archive', [[615, 1140]]],
+    ['archive', 'post', [[985, 1140]]]
   ];
 
   function bez(p0, cs, p1, t) {
@@ -363,10 +361,10 @@
   // [file, x, y, w, h, caption]
   var SCENES = [
     ['hirakud', 380, 420, 120, 67, 'Hirakud Dam'],
-    ['konark', 220, 800, 110, 93, 'Konark'],
-    ['banyan', 130, 470, 90, 75, ''],
+    ['konark', 684, 520, 100, 85, 'Konark'],
+    ['banyan', 105, 440, 90, 75, ''],
     ['dhow', 55, 625, 100, 86, ''],
-    ['whale', 560, 830, 120, 86, ''],
+    ['whale', 650, 885, 100, 72, ''],
     ['pisa', 1100, 362, 100, 78, 'Pisa'],
     ['colosseum', 1190, 405, 100, 71, 'Roma'],
     ['burano', 1290, 330, 80, 55, 'Burano']
@@ -377,7 +375,7 @@
     defs.innerHTML =
       '<symbol id="m-fp" viewBox="-5 -9 10 21" overflow="visible"><path d="M0-8C3.2-8 4.2-3.6 3.6-0.4C3.2 1.6 2.6 2.8 2.6 3.8L-2.6 3.8C-2.6 2.8-3.2 1.6-3.6-0.4C-4.2-3.6-3.2-8 0-8Z M0 5.6C2.2 5.6 2.6 7.2 2.4 8.8C2.2 10.4-2.2 10.4-2.4 8.8C-2.6 7.2-2.2 5.6 0 5.6Z"/></symbol>' +
       '<radialGradient id="m-hole"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>' +
-      '<mask id="m-fogmask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2000" height="1400"><rect x="-200" y="-200" width="2000" height="1400" fill="#fff"/><g id="m-holes"></g></mask>';
+      '<mask id="m-fogmask" maskUnits="userSpaceOnUse" x="-200" y="-200" width="2000" height="1720"><rect x="-200" y="-200" width="2000" height="1720" fill="#fff"/><g id="m-holes"></g></mask>';
 
     // land
     var land = sv('g', null, svg);
@@ -437,15 +435,16 @@
       sv('path', { d: 'M' + p[0] + ' ' + p[1] + 'q6-5 12 0t12 0', class: 'm-wave fade', style: '--d:' + (1.6 + i * 0.03) + 's' }, deco);
     });
     seaLabel(deco, 150, 600, 'Arabian Sea', 1.7);
-    seaLabel(deco, 640, 790, 'Bay of Bengal', 1.75);
+    seaLabel(deco, 735, 690, 'Bay of Bengal', 1.75);
     seaLabel(deco, 1095, 490, 'Mar Tirreno', 1.8);
     seaLabel(deco, 1515, 292, 'Mare Adriatico', 1.85, 32);
     seaLabel(deco, 1400, 935, 'Mar Ionio', 1.9);
-    sv('text', { x: 210, y: 762, class: 'm-region fade', 'text-anchor': 'middle', style: '--d:1.3s' }, deco).textContent = 'INDIA';
+    sv('text', { x: 205, y: 830, class: 'm-region fade', 'text-anchor': 'middle', transform: 'rotate(-62 205 830)', style: '--d:1.3s' }, deco).textContent = 'INDIA';
+    sv('text', { x: 800, y: 1003, class: 'm-hand fade', 'font-size': 17, 'text-anchor': 'middle', style: '--d:2s' }, deco).textContent = 'the southern isles \u00b7 where I build next';
     sv('text', { x: 1065, y: 345, class: 'm-region fade', 'text-anchor': 'middle', style: '--d:1.4s' }, deco).textContent = 'ITALIA';
     // a friendly sea serpent in the Arabian Sea
-    sv('image', { href: ART + 'deco-serpent.png', x: 30, y: 812, width: 180, height: 104, class: 'deco-art fade', style: '--d:1.9s' }, deco);
-    sv('text', { x: 120, y: 946, class: 'm-hand fade', 'font-size': 16, 'text-anchor': 'middle', style: '--d:2s' }, deco).textContent = 'Here be bugs';
+    sv('image', { href: ART + 'deco-serpent.png', x: 40, y: 935, width: 160, height: 92, class: 'deco-art fade', style: '--d:1.9s' }, deco);
+    sv('text', { x: 120, y: 1046, class: 'm-hand fade', 'font-size': 16, 'text-anchor': 'middle', style: '--d:2s' }, deco).textContent = 'Here be bugs';
     // engraved landmarks filling the quiet corners of both lands and seas
     SCENES.forEach(function (s, i) {
       sv('image', { href: ART + 'scene-' + s[0] + '.png', x: s[1], y: s[2], width: s[3], height: s[4], class: 'deco-art scene fade', style: '--d:' + (1.6 + i * 0.05) + 's' }, deco);
@@ -453,13 +452,13 @@
     });
 
     // paragraphs of faded handwriting fill the open seas
-    [[520, 690, 230, 8, 2], [790, 270, 120, 26, 3], [1440, 205, 120, 6, 5], [1040, 900, 300, 3, 6]].forEach(function (b) {
+    [[790, 270, 120, 26, 3], [1440, 205, 120, 6, 5], [1040, 900, 300, 3, 6]].forEach(function (b) {
       scribble(deco, b[0], b[1], b[2], b[3], b[4]);
     });
     splatter(deco, 700, 150, 7); splatter(deco, 1540, 860, 11); splatter(deco, 90, 230, 13); splatter(deco, 980, 960, 17);
 
     // fog of the unexplored lies over the land; the title, places and travellers stay above it
-    sv('rect', { x: -200, y: -200, width: 2000, height: 1400, class: 'm-fog fade', style: '--d:1.2s', mask: 'url(#m-fogmask)' }, deco);
+    sv('rect', { x: -200, y: -200, width: 2000, height: 1720, class: 'm-fog fade', style: '--d:1.2s', mask: 'url(#m-fogmask)' }, deco);
 
     var chrome = sv('g', null, svg);
     sv('image', { href: ART + 'deco-compass.png', x: 765, y: 737, width: 170, height: 157, class: 'deco-art fade', style: '--d:1.5s' }, chrome);
@@ -498,7 +497,10 @@
       var g = sv('g', { class: 'place', transform: 'translate(' + p.at[0] + ' ' + p.at[1] + ')', tabindex: 0, role: 'button', 'aria-label': p.name + ', ' + p.sub + ', ' + p.year + '. Walk here.', 'data-id': p.id }, placesG);
       var pop = sv('g', { class: 'pop', style: '--d:' + d }, g);
       sv('rect', { x: -95, y: -138, width: 190, height: 192, rx: 30, class: 'hit' }, pop);
-      sv('circle', { r: 56, cy: -12, class: 'focus-ring' }, pop);
+      sv('circle', { r: 88, cy: -48, class: 'focus-ring' }, pop);
+      var tag = sv('g', { class: 'readtag', transform: 'translate(0 62)' }, pop);
+      sv('rect', { x: -74, y: -14, width: 148, height: 26, rx: 13 }, tag);
+      sv('text', { y: 4 }, tag).textContent = (touch ? 'Tap' : 'Click') + ' to read \u2726';
       var dim = sv('g', { class: 'dim' }, pop);
       var bob = sv('g', { class: 'bob' }, dim);
       var icon = sv('g', { transform: 'translate(0 -22) scale(.92)' }, bob);
@@ -648,13 +650,23 @@
     PLACES.forEach(function () { slots.appendChild(el('span', 'slot')); });
     seals.appendChild(count); seals.appendChild(slots);
     var hint = el('div', 'map-hint ui-in');
-    ui.appendChild(fold); ui.appendChild(seals); ui.appendChild(hint);
+    var nav = el('nav', 'map-nav ui-in');
+    nav.setAttribute('aria-label', 'Journey');
+    var prev = el('button', 'nav-step prev'), read = el('button', 'nav-read'), next = el('button', 'nav-step next');
+    prev.type = read.type = next.type = 'button';
+    prev.innerHTML = '<span aria-hidden="true">\u2039</span> Prev';
+    next.innerHTML = 'Next <span aria-hidden="true">\u203a</span>';
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    read.addEventListener('click', function () { if (S.card) closeCard(); else arrive(current, true); });
+    nav.appendChild(prev); nav.appendChild(read); nav.appendChild(next);
+    ui.appendChild(fold); ui.appendChild(seals); ui.appendChild(hint); ui.appendChild(nav);
     root.appendChild(ui);
     document.body.appendChild(root);
 
     S = { root: root, view: view, board: board, ui: ui, hint: hint, count: count, slots: slots, parts: parts,
       me: makeActor(parts.actors, 'DEBASHIS', false), you: makeActor(parts.actors, 'YOU', true),
-      cam: { s: 1, tx: 0, ty: 0, base: null, pan: false, zoomed: false }, walking: false, card: null, letter: null, raf: 0 };
+      cam: { s: 1, tx: 0, ty: 0, base: null, pan: false, zoomed: false }, walking: false, nav: { prev: prev, read: read, next: next }, card: null, letter: null, raf: 0 };
 
     PLACES.forEach(function (p) {
       p.node.addEventListener('click', function () { if (!S.dragged) walkTo(p.id); });
@@ -666,6 +678,7 @@
     layout();
     idleActors(false);
     setHint();
+    markReady();
     setupDrag();
     window.addEventListener('resize', onResize);
     document.addEventListener('keydown', onKey);
@@ -683,10 +696,35 @@
     S.count.textContent = 'Seals ' + visited.size + ' / ' + PLACES.length;
     [].forEach.call(S.slots.children, function (s, i) { s.classList.toggle('on', visited.has(PLACES[i].id)); });
   }
+  // the place you stand on glows until you open its story
+  function markReady() {
+    if (!S) return;
+    S.root.querySelectorAll('.place.ready').forEach(function (n) { n.classList.remove('ready'); });
+    if (!S.card && !S.walking && !S.intro) BY[current].node.classList.add('ready');
+    if (!S.walking && !S.intro) moveBeckon();
+    updateNav();
+  }
+  function updateNav() {
+    if (!S || !S.nav) return;
+    var i = ORDER.indexOf(current), busy = S.walking || !!S.intro, n = S.nav;
+    n.prev.disabled = busy || i <= 0;
+    n.next.disabled = busy || i >= ORDER.length - 1;
+    n.read.disabled = busy;
+    if (i > 0) n.prev.setAttribute('aria-label', 'Previous stop: ' + BY[ORDER[i - 1]].name);
+    if (i < ORDER.length - 1) n.next.setAttribute('aria-label', 'Next stop: ' + BY[ORDER[i + 1]].name);
+    var label = S.walking ? 'Walking to ' + BY[S.target].name + '\u2026' : S.card ? 'Roll up the story' : 'Read the story \u2726';
+    var place = BY[S.walking ? S.target : current].name;
+    n.read.innerHTML = '<span class="n">' + ((S.walking ? ORDER.indexOf(S.target) : i) + 1) + ' / ' + ORDER.length + ' \u00b7 ' + place + '</span><span class="t">' + label + '</span>';
+    n.read.classList.toggle('glow', !S.card && !busy);
+  }
+  function step(d) {
+    var i = ORDER.indexOf(current) + d;
+    if (i >= 0 && i < ORDER.length) walkTo(ORDER[i]);
+  }
   function nextUnvisited() { for (var i = 0; i < ORDER.length; i++) if (!visited.has(ORDER[i])) return ORDER[i]; return null; }
   function moveBeckon() {
     var id = nextUnvisited(), b = S.parts.beckon;
-    if (!id) { b.setAttribute('opacity', 0); return; }
+    if (!id || id === current) { b.setAttribute('opacity', 0); return; }
     var p = BY[id];
     b.setAttribute('transform', 'translate(' + p.at[0] + ' ' + p.at[1] + ')');
     b.querySelector('.tag').textContent = visited.size === 0 ? 'START HERE' : 'NEXT STOP';
@@ -708,8 +746,8 @@
   // ---------- camera: whole map on wide screens, follow-cam on phones, zoom on arrival ----------
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight, c = S.cam;
-    var contain = Math.min(vw / W, vh / H);
-    if (contain >= 0.5) { c.pan = false; c.s = contain * 0.98; c.tx = (vw - W * c.s) / 2; c.ty = (vh - H * c.s) / 2; }
+    var NAV = 74, contain = Math.min(vw / W, (vh - NAV) / H);
+    if (contain >= 0.42) { c.pan = false; c.s = contain * 0.98; c.tx = (vw - W * c.s) / 2; c.ty = (vh - NAV - H * c.s) / 2; }
     else {
       c.pan = true;
       c.s = Math.max(contain, Math.min((vh - 110) / H, 0.9));
@@ -723,7 +761,9 @@
   function clampCam() {
     var c = S.cam, vw = window.innerWidth, vh = window.innerHeight, mw = W * c.s, mh = H * c.s;
     c.tx = mw <= vw ? (vw - mw) / 2 : Math.min(0, Math.max(vw - mw, c.tx));
-    c.ty = mh <= vh ? (vh - mh) / 2 : Math.min(0, Math.max(vh - mh, c.ty));
+    // while a story sheet covers the bottom of a phone, the map may slide up behind it
+    var slack = c.slack || 0;
+    c.ty = mh + slack <= vh ? (vh - mh) / 2 : Math.min(0, Math.max(vh - mh - slack, c.ty));
   }
   function centerOn(x, y, instant) {
     var c = S.cam, tx = window.innerWidth / 2 - x * c.s, ty = window.innerHeight / 2 - y * c.s;
@@ -736,13 +776,13 @@
     S.board.style.transform = 'translate3d(' + c.tx.toFixed(1) + 'px,' + c.ty.toFixed(1) + 'px,0) scale(' + c.s.toFixed(4) + ')';
   }
   // glide in so the place sits in the open part of the screen beside its scroll
-  function zoomTo(p, side) {
+  function zoomTo(p, side, sheet) {
     var c = S.cam, vw = window.innerWidth, vh = window.innerHeight;
     var fx = (p.pin[0] + p.at[0]) / 2, fy = (p.pin[1] + p.at[1]) / 2;
     var sx, sy, factor;
-    if (c.pan) { factor = 1.25; sx = vw / 2; sy = vh * 0.2; }
+    if (c.pan) { factor = 1.25; sx = vw / 2; sy = sheet === false ? vh * 0.5 : vh * 0.2; c.slack = sheet === false ? vh * 0.35 : vh * 0.6; }
     else {
-      factor = 1.75;
+      factor = Math.max(1.75, c.s / c.base.s);
       var cardW = Math.min(440, vw * 0.42) + 26;
       sx = side === 'right' ? (vw - cardW) / 2 : cardW + (vw - cardW) / 2;
       sy = vh / 2;
@@ -756,7 +796,7 @@
   function zoomHome() {
     var c = S.cam;
     if (!c.zoomed) return Promise.resolve();
-    c.s = c.base.s;
+    c.s = c.base.s; c.slack = 0;
     if (c.pan) { var p = BY[current]; centerOn(p.pin[0], p.pin[1] - 40, true); }
     else { c.tx = c.base.tx; c.ty = c.base.ty; }
     c.zoomed = false;
@@ -804,10 +844,27 @@
   }
   function walkTo(id) {
     if (!S || S.walking || S.intro || S.letter) return;
-    if (S.card) { closeCard().then(function () { walkTo(id); }); return; }
-    if (id === current) { arrive(id); return; }
-    S.walking = true;
-    zoomHome().then(function () { startWalk(id); });
+    if (S.card) { S.skipHome = id !== current; closeCard().then(function () { walkTo(id); }); return; }
+    if (id === current) { arrive(id, true); return; }
+    S.walking = true; S.target = id;
+    markReady();
+    (isLocal(current, id) ? zoomPath(current, id) : zoomHome()).then(function () { startWalk(id); });
+  }
+  // short hops (the Odisha years, the southern isles) get a close-up camera
+  function spanOf(a, b) {
+    var A = BY[a], B = BY[b], xs = [A.pin[0], A.at[0], B.pin[0], B.at[0]], ys = [A.pin[1], A.at[1], B.pin[1], B.at[1]];
+    return { x0: Math.min.apply(0, xs), x1: Math.max.apply(0, xs), y0: Math.min.apply(0, ys), y1: Math.max.apply(0, ys) };
+  }
+  function isLocal(a, b) { var r = spanOf(a, b); return r.x1 - r.x0 < 520 && r.y1 - r.y0 < 440; }
+  function zoomPath(a, b) {
+    var c = S.cam, r = spanOf(a, b), vw = window.innerWidth, vh = window.innerHeight;
+    var x0 = r.x0 - 110, x1 = r.x1 + 110, y0 = r.y0 - 160, y1 = r.y1 + 80;
+    var s = Math.max(c.base.s, Math.min(vw / (x1 - x0), (vh - 130) / (y1 - y0), c.base.s * 2.2));
+    c.s = s; c.slack = 0;
+    c.tx = vw / 2 - (x0 + x1) / 2 * s; c.ty = vh / 2 - (y0 + y1) / 2 * s;
+    clampCam(); c.zoomed = true;
+    applyCam(reduce ? 0 : 800);
+    return wait(reduce ? 0 : 760);
   }
   function startWalk(id) {
     var nodes = route(current, id), pts = [];
@@ -862,14 +919,16 @@
       S.me.g.classList.remove('walking'); S.you.g.classList.remove('walking');
       idleActors(true);
       setHint();
-      if (S.cam.pan) S.cam.base = { s: S.cam.s, tx: S.cam.tx, ty: S.cam.ty };
-      arrive(id);
+      if (S.cam.pan) S.cam.base = { s: S.cam.base.s, tx: S.cam.tx, ty: S.cam.ty };
+      markReady();
+      arrive(id, !S.cam.pan);
     }
     S.raf = requestAnimationFrame(frame);
   }
-  function arrive(id) {
+  function arrive(id, open) {
     var p = BY[id], side = p.at[0] > 800 ? 'left' : 'right';
-    zoomTo(p, side);
+    zoomTo(p, side, open);
+    if (!open) { setHint('Tap the glowing place to read its story'); return; }
     wait(reduce ? 0 : 380).then(function () { openCard(id, side); });
   }
 
@@ -893,7 +952,7 @@
       if (best) walkTo(best);
       return;
     }
-    if ((e.key === 'Enter' || e.key === ' ') && !S.card && document.activeElement === document.body) { e.preventDefault(); arrive(current); }
+    if ((e.key === 'Enter' || e.key === ' ') && !S.card && document.activeElement === document.body) { e.preventDefault(); arrive(current, true); }
   }
 
   // ---------- speech bubble ----------
@@ -901,7 +960,7 @@
     var p = BY[current];
     var bx = p.at[0] + 10, by = p.at[1] - 118;
     var g = sv('g', { class: 'bubble', transform: 'translate(' + bx + ' ' + by + ')' }, S.parts.actors);
-    var line2 = touch ? 'Tap a place to explore it' : 'Click a place, or use the arrow keys';
+    var line2 = touch ? 'Tap the glowing place, or press Next' : 'Click a place, or press Next below';
     var w = Math.max(220, line2.length * 7.6 + 30);
     sv('rect', { x: -w / 2, y: -30, width: w, height: 58, rx: 14 }, g);
     sv('path', { d: 'M-10 28L0 44L10 28', fill: '#fffaf0', stroke: '#3b2615', 'stroke-width': 1.4 }, g);
@@ -946,6 +1005,7 @@
     S.ui.appendChild(card);
     S.card = card;
     p.node.classList.add('active');
+    markReady();
 
     if (fresh) {
       visited.add(id);
@@ -983,8 +1043,10 @@
       .then(function () {
         card.remove();
         if (!S) return;
+        markReady();
         var n = BY[current] && BY[current].node; if (n) n.focus({ preventScroll: true });
-        if (!S.walking) zoomHome();
+        if (!S.walking && !S.skipHome) zoomHome();
+        S.skipHome = false;
       });
   }
 
@@ -1046,7 +1108,7 @@
       var rootNow = S.root;
       wait(1300).then(function () { rootNow.classList.remove('drawing'); rootNow.classList.add('drawn'); });
       [].forEach.call(S.ui.querySelectorAll('.ui-in'), function (n, i) {
-        var hint = n.classList.contains('map-hint');
+        var hint = n.classList.contains('map-hint') || n.classList.contains('map-nav');
         anim(n, [{ opacity: 0, transform: hint ? 'translate(-50%, 10px)' : 'translateY(-10px)' }, { opacity: 1, transform: hint ? 'translate(-50%, 0)' : 'none' }], { duration: 500, delay: i * 90, easing: EASE_OUT });
       });
       idleActors(true);
@@ -1054,6 +1116,7 @@
       anim(S.you.g, [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 200, fill: 'both' });
       moveBeckon();
       S.intro = false;
+      markReady();
       if (visited.size < PLACES.length) wait(500).then(function () { if (S && !S.card && !S.walking) showBubble(); });
       S.root.querySelector('.map-fold').focus({ preventScroll: true });
     });
