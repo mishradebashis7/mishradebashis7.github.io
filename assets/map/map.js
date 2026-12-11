@@ -24,6 +24,7 @@
   var HERO_IMG = 'assets/img/BGimage.jpg';
   var BOOK = { x: 0.305, y: 0.654, w: 0.26 };
   var EMAIL = 'mishradebashis727@gmail.com';
+  var ART = 'assets/map/art/';
 
   (function loadFonts() {
     if (document.getElementById('map-fonts')) return;
@@ -66,23 +67,40 @@
 
   // ---------- the places of the journey ----------
   // pin = where the travellers stand; at = where the drawing and its name sit (linked by a fine line)
+  // Each place is an ink drawing ['I', file, x, y, width, height], ground line near y = 14
   var ICONS = {
-    sishu: [['s', 'M-22 18V-4L0-20L22-4V18Z'], ['s', 'M-4-20V-30H4V-20'], ['l', 'M-6-30L0-36L6-30'], ['s', 'M-5 18V6H5V18'], ['s', 'M-16 0h7v7h-7z'], ['s', 'M9 0h7v7h-7z']],
-    jnv: [['s', 'M-32 18V-8H32V18Z'], ['s', 'M-36-8L0-22L36-8Z'], ['s', 'M-6 18V4H6V18'], ['l', 'M-26-1h8M-14-1h6M8-1h6M18-1h8M-26 8h8M18 8h8'], ['l', 'M26-14V-38M26-38l12 4-12 4']],
-    super30: [['s', 'M-30 12Q-15 2 0 12Q15 2 30 12V-12Q15-22 0-12Q-15-22-30-12Z'], ['l', 'M0-12V12M-24-6Q-12-12-4-6M-24 0Q-12-6-4 0M4-6Q12-12 24-6M4 0Q12-6 24 0'], ['l', 'M18-16L24-34M16-36h16l-4 8h-8z']],
-    iter: [['s', 'M-34 18H34V12H-34Z'], ['s', 'M-32-8L0-28L32-8Z'], ['s', 'M-32-8H32V-3H-32Z'], ['l', 'M-24-3V12M-12-3V12M0-3V12M12-3V12M24-3V12'], ['l', 'M-6-14a6 4 0 0 0 12 0']],
-    kanpur: [['s', 'M-32 18V4A32 28 0 0 1 32 4V18Z'], ['s', 'M-13 18V6H13V18'], ['l', 'M-13 10H13M-13 14H13M-24 4A24 20 0 0 1 24 4'], ['s', 'M-9-34L13-29L-9-23L-4-29Z'], ['l', 'M-2-29L-6-37M-2-29L-6-21']],
-    noida: [['s', 'M-13 20V-28H13V20Z'], ['s', 'M-24 20V-6H-13V20Z'], ['s', 'M13 20V-2H24V20Z'], ['l', 'M-8-21h5M3-21h5M-8-13h5M3-13h5M-8-5h5M3-5h5M-8 3h5M3 3h5M-8 11h5M3 11h5'], ['l', 'M0-28V-42M-4-37L0-42L4-37']],
-    venice: [['s', 'M-34 4Q0-30 34 4V10H-34Z'], ['l', 'M-20 10Q0-12 20 10'], ['s', 'M-26 18Q0 27 26 18L31 12Q0 21-31 14Z'], ['l', 'M12 14V-6M8-6h8M12-6l-16 26'], ['l', 'M-36 25q6-4 12 0t12 0t12 0t12 0t12 0t12 0']],
-    arena: [['s', 'M-32 18V-6Q0-26 32-6V18Z'], ['l', 'M-32 1Q0-17 32 1M-32 9Q0-8 32 9'], ['l', 'M-24 18v-5a3 3 0 0 1 6 0v5M-10 18v-6a3 3 0 0 1 6 0v6M4 18v-6a3 3 0 0 1 6 0v6M18 18v-5a3 3 0 0 1 6 0v5'], ['l', 'M0-16V-34L12-31L0-28']],
-    archive: [['s', 'M-28 18H24V10H-28Z'], ['s', 'M-24 10H20V2H-24Z'], ['s', 'M-26 2H18V-6H-26Z'], ['s', 'M6-6V-32H15V-6Z'], ['s', 'M17-6V-28H25V-6Z'], ['l', 'M-28-12Q-30-34-12-36'], ['l', 'M-12-36Q-18-30-28-12']],
-    post: [['s', 'M-26 18V-8H26V18Z'], ['s', 'M-31-8L0-27L31-8Z'], ['s', 'M-13-2H13V13H-13Z'], ['l', 'M-13-2L0 7L13-2'], ['l', 'M22-8V-22h8'], ['s', 'M22-22h10v6H22Z']]
+    sishu: [['I', 'place-sishu.png', -91, -119, 183, 133]],
+    jnv: [['I', 'place-jnv.png', -91, -97, 183, 111]],
+    super30: [['I', 'place-super30.png', -83, -130, 166, 144]],
+    iter: [['I', 'place-iter.png', -91, -96, 183, 110]],
+    kanpur: [['I', 'place-kanpur.png', -97, -101, 195, 115]],
+    noida: [['I', 'place-dxc.png', -91, -102, 183, 116]],
+    venice: [['I', 'place-venice.png', -85, -129, 171, 143]],
+    arena: [['I', 'place-hackathon.png', -79, -143, 159, 157]],
+    archive: [['I', 'place-skills.png', -79, -134, 159, 148]],
+    post: [['I', 'place-post.png', -79, -135, 159, 149]]
   };
+  var KIND = { s: 'shape', l: 'stroke', d: 'dark', r: 'red', h: 'hatch', p: 'rotor' };
+  function drawParts(parts, parent) {
+    parts.forEach(function (part) {
+      if (part[0] === 'G') {
+        var g = sv('g', { class: part[1] }, parent);
+        if (part[3]) g.setAttribute('transform', part[3]);
+        drawParts(part[2], g);
+        return;
+      }
+      if (part[0] === 'I') {
+        sv('image', { href: ART + part[1], x: part[2], y: part[3], width: part[4], height: part[5], class: 'ink-art' }, parent);
+        return;
+      }
+      sv('path', { d: part[1], class: KIND[part[0]] }, parent);
+    });
+  }
 
   var PLACES = [
     { id: 'sishu', name: 'Sishu Mandir', sub: 'Dhanupali, Sambalpur', year: 'KG – Class 5', pin: [428, 545], at: [300, 498], seal: 'S',
       lead: 'Where it all began, in my home town of Sambalpur.', build: buildSishu },
-    { id: 'jnv', name: 'JNV Sambalpur', sub: 'Class 6 – 12', year: '2009 – 2016', pin: [446, 566], at: [330, 660], seal: 'J',
+    { id: 'jnv', name: 'JNV Sambalpur', sub: 'Class 6 – 12', year: '2009 – 2016', pin: [446, 566], at: [330, 684], seal: 'J',
       lead: 'Seven years at a residential school that taught me independence.', build: buildJnv },
     { id: 'super30', name: 'OMC Super 30', sub: 'Bhubaneswar', year: '2016 – 2017', pin: [474, 579], at: [615, 482], seal: 'O',
       lead: 'One focused year preparing for the engineering entrance exams.', build: buildSuper30 },
@@ -92,7 +110,7 @@
       lead: 'Teaching drones to find their own way.', build: function () { return timeline('#experience', 'Research'); } },
     { id: 'noida', name: 'DXC Technology', sub: 'Noida office', year: '2021 – 2024', pin: [272, 364], at: [168, 288], seal: 'N',
       lead: 'Three years of production code, working from home in Sambalpur.', build: buildNoida },
-    { id: 'venice', name: 'Venice', sub: 'Ca’ Foscari University', year: 'Dec 2024 → now', pin: [1233, 273], at: [1372, 228], seal: 'V',
+    { id: 'venice', name: 'Venice', sub: 'Ca’ Foscari University', year: 'Dec 2024 → now', pin: [1233, 273], at: [1340, 244], seal: 'V',
       lead: 'A new chapter in AI and data engineering, by the canals.', build: buildVenice },
     { id: 'arena', name: 'Hackathon Isle', sub: 'my projects', year: '2025 – 2026', pin: [1212, 652], at: [1212, 652], seal: 'H', island: 7,
       lead: 'Where ideas get built against the clock.', build: buildProjects },
@@ -111,7 +129,7 @@
     ['super30', 'iter', [[494, 580]]],
     ['iter', 'kanpur', [[440, 470]]],
     ['kanpur', 'noida', [[300, 400]]],
-    ['noida', 'venice', [[600, 230], [950, 170]], true],
+    ['noida', 'venice', [[560, 250], [960, 235]], true],
     ['venice', 'arena', [[1290, 460]]],
     ['venice', 'post', [[1400, 330]]],
     ['arena', 'post', [[1350, 560]]],
@@ -310,6 +328,49 @@
     t.textContent = s;
   }
 
+  // ---------- old-map ornament: handwriting, splatters, compass ----------
+  var LATIN = 'hic incipit iter debashis per terras indiae et maria ad lagunam venetam \u00b7 curiositas viam monstrat \u00b7 qui quaerit invenit \u00b7 ab sambalpur ad venetias \u00b7 scientia lumen est \u00b7 ars machinae et ingenium hominis \u00b7 per aspera ad astra \u00b7 data docent \u00b7 ';
+  function scribble(parent, x, y, w, rows, seed) {
+    var rnd = seeded(seed * 7 + 3), per = Math.floor(w / 4.6), g = sv('g', { class: 'fade', style: '--d:' + (2 + seed * 0.08) + 's' }, parent);
+    var src = LATIN + LATIN + LATIN, pos = Math.floor(rnd() * 120);
+    for (var i = 0; i < rows; i++) {
+      var len = Math.max(8, per - Math.floor(rnd() * per * 0.25));
+      sv('text', { x: x, y: y + i * 13, class: 'm-script' }, g).textContent = src.substr(pos, len);
+      pos = (pos + len) % (LATIN.length * 2);
+    }
+  }
+  function splatter(parent, x, y, seed) {
+    var rnd = seeded(seed), out = '';
+    for (var i = 0; i < 9; i++) {
+      var a = rnd() * 6.28, r = rnd() * 22, rr = 0.6 + rnd() * (i ? 2.4 : 6);
+      out += '<circle cx="' + (x + Math.cos(a) * r).toFixed(1) + '" cy="' + (y + Math.sin(a) * r).toFixed(1) + '" r="' + rr.toFixed(1) + '"/>';
+    }
+    var g = sv('g', { class: 'm-splat fade', style: '--d:2.3s' }, parent);
+    g.innerHTML = out;
+  }
+  // the engraved border, cut into nine pieces: corners stay true, edges stretch
+  function frame(parent, x, y, w, h) {
+    var SW = 1278, SH = 699, C = 210, k = 0.7, c = C * k;
+    var g = sv('g', { class: 'deco-art fade', style: '--d:.2s' }, parent);
+    var xs = [[x, c, 0, C], [x + c, w - 2 * c, C, SW - 2 * C], [x + w - c, c, SW - C, C]];
+    var ys = [[y, c, 0, C], [y + c, h - 2 * c, C, SH - 2 * C], [y + h - c, c, SH - C, C]];
+    xs.forEach(function (X) { ys.forEach(function (Y) {
+      if (X[2] === C && Y[2] === C) return;
+      var cell = sv('svg', { x: X[0], y: Y[0], width: X[1], height: Y[1], viewBox: X[2] + ' ' + Y[2] + ' ' + X[3] + ' ' + Y[3], preserveAspectRatio: 'none', overflow: 'hidden', style: 'overflow:hidden' }, g);
+      sv('image', { href: ART + 'frame-border.png', width: SW, height: SH }, cell);
+    }); });
+  }
+  // [file, x, y, w, h, caption]
+  var SCENES = [
+    ['hirakud', 380, 420, 120, 67, 'Hirakud Dam'],
+    ['konark', 220, 800, 110, 93, 'Konark'],
+    ['banyan', 130, 470, 90, 75, ''],
+    ['dhow', 55, 625, 100, 86, ''],
+    ['whale', 560, 830, 120, 86, ''],
+    ['pisa', 1100, 362, 100, 78, 'Pisa'],
+    ['colosseum', 1190, 405, 100, 71, 'Roma'],
+    ['burano', 1290, 330, 80, 55, 'Burano']
+  ];
   function buildSVG() {
     var svg = sv('svg', { viewBox: '0 0 ' + W + ' ' + H, width: W, height: H, role: 'img', 'aria-label': 'Hand-drawn map of India and Italy showing Debashis Mishra’s journey from Sambalpur to Venice' });
     var defs = sv('defs', null, svg);
@@ -320,32 +381,45 @@
 
     // land
     var land = sv('g', null, svg);
+    // engraved terrain texture, clipped inside the real Indian coastline
+    var clipIn = sv('clipPath', { id: 'm-clip-in' }, defs);
+    [[INDIA, 11], [SRI_LANKA, 12]].forEach(function (L) { sv('path', { d: coast(L[0], inIndia, L[1]) }, clipIn); });
+    sv('image', { href: ART + 'terrain-india.png', x: 30, y: 115, width: 740, height: 860, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-clip-in)', class: 'terrain fade', style: '--d:1.6s' }, land);
+    var clipIt = sv('clipPath', { id: 'm-clip-it' }, defs);
+    [[ITALY, 21], [SICILY, 22], [SARDINIA, 23]].forEach(function (L) { sv('path', { d: coast(L[0], inItaly, L[1]) }, clipIt); });
+    sv('image', { href: ART + 'terrain-italy.png', x: 920, y: 140, width: 760, height: 760, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-clip-it)', class: 'terrain fade', style: '--d:1.7s' }, land);
+    // engraved waves over the open sea (the land is cut out of it)
+    var seaMask = sv('mask', { id: 'm-seamask', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: W, height: H }, defs);
+    sv('rect', { width: W, height: H, fill: '#fff' }, seaMask);
+    [[INDIA, inIndia, 11], [SRI_LANKA, inIndia, 12], [ITALY, inItaly, 21], [SICILY, inItaly, 22], [SARDINIA, inItaly, 23]].forEach(function (L) { sv('path', { d: coast(L[0], L[1], L[2]), fill: '#000' }, seaMask); });
+    var seaG = sv('g', { mask: 'url(#m-seamask)', class: 'sea-tex fade', style: '--d:1.5s' }, svg);
+    svg.insertBefore(seaG, land);
+    for (var sx = 0; sx < W; sx += 400) for (var sy = 0; sy < H; sy += 400) sv('image', { href: ART + 'sea-texture.png', x: sx, y: sy, width: 400, height: 400 }, seaG);
     [[INDIA, inIndia, 11, 0], [SRI_LANKA, inIndia, 12, 0.5], [ITALY, inItaly, 21, 0.2], [SICILY, inItaly, 22, 0.6], [SARDINIA, inItaly, 23, 0.7]].forEach(function (L) {
       var d = coast(L[0], L[1], L[2]);
       sv('path', { d: d, class: 'm-coast-shade fade', style: '--d:' + (0.8 + L[3]) + 's' }, land);
       sv('path', { d: d, class: 'm-coast draw', pathLength: 1, style: '--d:' + L[3] + 's;--dur:2.2s' }, land);
+      sv('path', { d: d, id: 'm-c' + L[2], fill: 'none' }, defs);
     });
-    // islands for the places that live in ideas rather than on the ground
-    PLACES.forEach(function (p) {
-      if (!p.island) return;
-      var d = blob(p.at[0], p.at[1] + 6, 46, p.island);
-      sv('path', { d: d, class: 'm-coast-shade fade', style: '--d:1.6s' }, land);
-      sv('path', { d: d, class: 'm-coast draw', pathLength: 1, style: '--d:1.3s;--dur:1.2s' }, land);
+    // tiny handwriting running along the coasts, as on old enchanted maps
+    [['m-c11', 0], ['m-c21', 1]].forEach(function (c) {
+      var t = sv('text', { class: 'm-script fade', dy: -5, style: '--d:' + (2.2 + c[1] * 0.2) + 's' }, land);
+      var tp = sv('textPath', { href: '#' + c[0], startOffset: '0' }, t);
+      tp.textContent = (LATIN + LATIN + LATIN).toUpperCase();
     });
-
     var deco = sv('g', null, svg);
-    sv('rect', { x: 22, y: 22, width: W - 44, height: H - 44, rx: 6, class: 'm-line draw', pathLength: 1, style: '--d:.1s;--dur:2.2s', opacity: .6 }, deco);
-    sv('rect', { x: 32, y: 32, width: W - 64, height: H - 64, rx: 4, class: 'm-thin draw', pathLength: 1, style: '--d:.3s;--dur:2.2s' }, deco);
+    frame(deco, 10, 10, W - 20, H - 20);
     // the Himalaya and the Alps, where they really are
     var rnd = seeded(5);
     [[[78.2, 33.6], [79.5, 32.3], [81.0, 30.4], [83.0, 29.3], [85.0, 28.6], [87.0, 28.2], [89.2, 28.1], [91.5, 28.2], [93.5, 28.6]].map(inIndia),
-     [[7.3, 45.75], [8.2, 46.2], [9.2, 46.25], [10.3, 46.4], [11.3, 46.55], [12.4, 46.45], [13.2, 46.3]].map(inItaly)].forEach(function (row, ri) {
+    ].forEach(function (row, ri) {
       row.forEach(function (m, k) {
         var mx = m[0] + (rnd() - 0.5) * 6, my = m[1] + 8, s = (ri ? 0.55 : 0.6) + rnd() * 0.35;
         sv('path', { d: 'M' + (mx - 16 * s) + ' ' + my + 'L' + mx + ' ' + (my - 24 * s) + 'L' + (mx + 16 * s) + ' ' + my + 'M' + mx + ' ' + (my - 24 * s) + 'L' + (mx + 5 * s) + ' ' + (my - 12 * s) + 'L' + (mx + 2 * s) + ' ' + (my - 7 * s),
           class: 'm-line draw', pathLength: 1, style: '--d:' + (1 + ri * 0.3 + k * 0.05) + 's;--dur:.8s' }, deco);
       });
     });
+    sv('image', { href: ART + 'deco-mountains.png', x: 1030, y: 180, width: 240, height: 52, class: 'deco-art fade', style: '--d:1.2s' }, deco);
     // forests of the Western Ghats and central India
     [[74.2, 15.8], [74.6, 14.6], [75.4, 12.6], [76.3, 11.0], [80.6, 22.8], [81.4, 21.6], [82.6, 22.4]].map(inIndia).forEach(function (t, i) {
       sv('path', { d: 'M' + t[0] + ' ' + t[1] + 'v9M' + (t[0] - 5) + ' ' + (t[1] - 2) + 'a5 6 0 1 1 10 0a5 3.5 0 0 1-10 0', class: 'm-thin fade', style: '--d:' + (1.4 + i * 0.04) + 's' }, deco);
@@ -364,31 +438,40 @@
     });
     seaLabel(deco, 150, 600, 'Arabian Sea', 1.7);
     seaLabel(deco, 640, 790, 'Bay of Bengal', 1.75);
-    seaLabel(deco, 1110, 565, 'Mar Tirreno', 1.8);
-    seaLabel(deco, 1420, 372, 'Mare Adriatico', 1.85, 32);
+    seaLabel(deco, 1095, 490, 'Mar Tirreno', 1.8);
+    seaLabel(deco, 1515, 292, 'Mare Adriatico', 1.85, 32);
     seaLabel(deco, 1400, 935, 'Mar Ionio', 1.9);
-    sv('text', { x: 150, y: 470, class: 'm-region fade', 'text-anchor': 'middle', style: '--d:1.3s' }, deco).textContent = 'INDIA';
+    sv('text', { x: 210, y: 762, class: 'm-region fade', 'text-anchor': 'middle', style: '--d:1.3s' }, deco).textContent = 'INDIA';
     sv('text', { x: 1065, y: 345, class: 'm-region fade', 'text-anchor': 'middle', style: '--d:1.4s' }, deco).textContent = 'ITALIA';
-    // a friendly sea creature in the Arabian Sea
-    var mon = sv('g', { transform: 'translate(120 900)', class: 'fade', style: '--d:1.9s' }, deco);
-    var monIn = sv('g', { class: 'm-monster' }, mon);
-    monIn.innerHTML = '<path class="m-line" d="M-52 6q8-22 18 0M-30 6q8-26 18 0M-8 6q8-30 20 0q4-24 22-20q10 4 2 12q-6 4-10 0"/><circle cx="25" cy="-11" r="1.8" fill="#3b2615"/><path class="m-wave" d="M-62 12q8-5 16 0t16 0t16 0t16 0t16 0"/>';
+    // a friendly sea serpent in the Arabian Sea
+    sv('image', { href: ART + 'deco-serpent.png', x: 30, y: 812, width: 180, height: 104, class: 'deco-art fade', style: '--d:1.9s' }, deco);
     sv('text', { x: 120, y: 946, class: 'm-hand fade', 'font-size': 16, 'text-anchor': 'middle', style: '--d:2s' }, deco).textContent = 'Here be bugs';
+    // engraved landmarks filling the quiet corners of both lands and seas
+    SCENES.forEach(function (s, i) {
+      sv('image', { href: ART + 'scene-' + s[0] + '.png', x: s[1], y: s[2], width: s[3], height: s[4], class: 'deco-art scene fade', style: '--d:' + (1.6 + i * 0.05) + 's' }, deco);
+      if (s[5]) sv('text', { x: s[1] + s[3] / 2, y: s[2] + s[4] + 13, class: 'm-hand scene-cap fade', 'font-size': 13, 'text-anchor': 'middle', style: '--d:' + (1.7 + i * 0.05) + 's' }, deco).textContent = s[5];
+    });
+
+    // paragraphs of faded handwriting fill the open seas
+    [[520, 690, 230, 8, 2], [790, 270, 120, 26, 3], [1440, 205, 120, 6, 5], [1040, 900, 300, 3, 6]].forEach(function (b) {
+      scribble(deco, b[0], b[1], b[2], b[3], b[4]);
+    });
+    splatter(deco, 700, 150, 7); splatter(deco, 1540, 860, 11); splatter(deco, 90, 230, 13); splatter(deco, 980, 960, 17);
 
     // fog of the unexplored lies over the land; the title, places and travellers stay above it
     sv('rect', { x: -200, y: -200, width: 2000, height: 1400, class: 'm-fog fade', style: '--d:1.2s', mask: 'url(#m-fogmask)' }, deco);
 
     var chrome = sv('g', null, svg);
-    var comp = sv('g', { transform: 'translate(850 860)', class: 'fade', style: '--d:1.5s' }, chrome);
-    comp.innerHTML = '<circle r="44" class="m-line"/><circle r="38" class="m-thin"/>' +
-      '<g class="m-compass-needle"><path d="M0-40L7-7L0 0L-7-7Z" fill="#3b2615"/><path d="M0 40L7 7L0 0L-7 7Z" fill="#f2e2bf" stroke="#3b2615" stroke-width="1.4"/><path d="M-40 0L-7-6L0 0L-7 6Z M40 0L7-6L0 0L7 6Z" fill="#f2e2bf" stroke="#3b2615" stroke-width="1.2"/></g>' +
-      '<text y="-50" text-anchor="middle" class="m-text" font-size="16" font-weight="700">N</text>';
-    sv('text', { x: 850, y: 940, class: 'm-hand fade', 'font-size': 15, 'text-anchor': 'middle', style: '--d:1.8s' }, chrome).textContent = 'two lands, not to scale';
-    var cart = sv('g', { transform: 'translate(800 72)', class: 'fade', style: '--d:.5s' }, chrome);
-    cart.innerHTML = '<path d="M-250-40H250L236-20L250 0L236 20L250 40H-250L-236 20L-250 0L-236-20Z" fill="#f2e2bf" stroke="#3b2615" stroke-width="2"/>' +
-      '<path d="M-232-32H232M-232 32H232" class="m-thin"/>' +
-      '<text y="-9" text-anchor="middle" class="m-text" font-size="14" letter-spacing="5" font-weight="700">THE ENCHANTED MAP OF</text>' +
-      '<text y="24" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-size="32" fill="#3b2615">Debashis Mishra</text>';
+    sv('image', { href: ART + 'deco-compass.png', x: 765, y: 737, width: 170, height: 157, class: 'deco-art fade', style: '--d:1.5s' }, chrome);
+    sv('text', { x: 850, y: 925, class: 'm-hand fade', 'font-size': 15, 'text-anchor': 'middle', style: '--d:1.8s' }, chrome).textContent = 'two lands, not to scale';
+    // the title, lettered onto an engraved ribbon
+    var title = sv('g', { class: 'fade', style: '--d:.5s' }, chrome);
+    sv('image', { href: ART + 'deco-title.png', x: 560, y: 0, width: 480, height: 187, class: 'deco-art' }, title);
+    sv('path', { id: 'm-band', d: 'M709 160Q800 146 912 118', fill: 'none' }, title);
+    var tt = sv('text', { class: 'm-title-name' }, title);
+    var ttp = sv('textPath', { href: '#m-band', startOffset: '50%', 'text-anchor': 'middle' }, tt); ttp.textContent = 'Debashis Mishra';
+    sv('text', { x: 798, y: 84, class: 'm-title-kicker', 'text-anchor': 'middle' }, title).textContent = 'THE ENCHANTED MAP OF';
+    // engraved flourishes in the two top corners
 
     // trails
     var trails = sv('g', null, svg);
@@ -397,8 +480,8 @@
     var mid = bez(fa, fe[2], fb, 0.5), mid2 = bez(fa, fe[2], fb, 0.52);
     var ang = Math.atan2(mid2[1] - mid[1], mid2[0] - mid[0]) * 180 / Math.PI;
     var plane = sv('g', { transform: 'translate(' + mid[0].toFixed(0) + ' ' + mid[1].toFixed(0) + ') rotate(' + ang.toFixed(0) + ')', class: 'fade', style: '--d:2s' }, trails);
-    plane.innerHTML = '<path d="M-14 0L12-3Q16 0 12 3L-14 0ZM0-2L-6-12H-2L6-2ZM0 2L-6 12H-2L6 2ZM-12-1L-15-6H-12L-9-1ZM-12 1L-15 6H-12L-9 1Z" fill="#3b2615"/>';
-    sv('text', { x: mid[0], y: mid[1] - 18, class: 'm-hand fade', 'font-size': 16, 'text-anchor': 'middle', style: '--d:2.1s' }, trails).textContent = 'flew to Venice, December 2024';
+    sv('image', { href: ART + 'deco-plane.png', x: -40, y: -20, width: 80, height: 39, class: 'deco-art' }, plane);
+    sv('text', { x: mid[0], y: mid[1] - 26, class: 'm-hand fade', 'font-size': 16, 'text-anchor': 'middle', style: '--d:2.1s' }, trails).textContent = 'flew to Venice, December 2024';
 
     // places: a pin where it really is, and an inked drawing with its name
     var pins = sv('g', null, svg);
@@ -414,15 +497,15 @@
 
       var g = sv('g', { class: 'place', transform: 'translate(' + p.at[0] + ' ' + p.at[1] + ')', tabindex: 0, role: 'button', 'aria-label': p.name + ', ' + p.sub + ', ' + p.year + '. Walk here.', 'data-id': p.id }, placesG);
       var pop = sv('g', { class: 'pop', style: '--d:' + d }, g);
-      sv('rect', { x: -78, y: -62, width: 156, height: 116, rx: 30, class: 'hit' }, pop);
+      sv('rect', { x: -95, y: -138, width: 190, height: 192, rx: 30, class: 'hit' }, pop);
       sv('circle', { r: 56, cy: -12, class: 'focus-ring' }, pop);
       var dim = sv('g', { class: 'dim' }, pop);
       var bob = sv('g', { class: 'bob' }, dim);
-      var icon = sv('g', { transform: 'translate(0 -22) scale(.86)' }, bob);
-      ICONS[p.id].forEach(function (part) { sv('path', { d: part[1], class: part[0] === 's' ? 'shape' : 'stroke' }, icon); });
+      var icon = sv('g', { transform: 'translate(0 -22) scale(.92)' }, bob);
+      drawParts(ICONS[p.id], icon);
       sv('text', { y: 18, class: 'name' }, dim).textContent = p.name;
       sv('text', { y: 35, class: 'year' }, dim).textContent = p.year;
-      var seal = sv('g', { class: 'seal', transform: 'translate(30 -48)' }, pop);
+      var seal = sv('g', { class: 'seal', transform: 'translate(72 -30)' }, pop);
       seal.innerHTML = '<circle r="11" fill="#9e1f1f" stroke="#5e0e0e" stroke-width="1.5"/><text y="4.2" text-anchor="middle" font-family="Cinzel, serif" font-size="11" font-weight="700" fill="#ffd9cc">' + p.seal + '</text>';
       p.node = g;
     });
@@ -456,53 +539,28 @@
 
   // ---------- the folded cover ----------
   function coverSVG() {
-    var rnd = seeded(31), merlons = '', arches = '', arcade = '';
-    for (var i = 0; i < 21; i++) merlons += 'M' + (175 + i * 12) + ' 470v-10h7v10';
-    for (var j = 0; j < 7; j++) { var x = 190 + j * 33; arches += 'M' + x + ' 548v-30q11-22 22 0v30z'; }
-    for (var k = 0; k < 5; k++) { var x2 = 186 + k * 47; arcade += 'M' + x2 + ' 650v-44q18-30 36 0v44'; }
-    var b = [], n = 14;
-    for (var m = 0; m < n; m++) { var a = m / n * Math.PI * 2, r = 1 + (rnd() - 0.5) * 0.28; b.push([300 + Math.cos(a) * 118 * r, 560 + Math.sin(a) * 82 * r]); }
-    var blot = smoothClosed(b);
-    var motto = 'QUI CURIOSUS EST INVENIET · VIAM INVENIAM AUT FACIAM · ';
+    var motto = 'QUI CURIOSUS EST INVENIET \u00b7 VIAM INVENIAM AUT FACIAM \u00b7 ';
     return '<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
-      // ribbons and flourishes
-      '<g class="cv-ink">' +
-      '<path class="cdraw" pathLength="1" d="M70 170C34 128 52 66 112 74C158 82 160 136 124 142C96 146 92 112 114 108"/>' +
-      '<path class="cdraw" pathLength="1" d="M530 170C566 128 548 66 488 74C442 82 440 136 476 142C504 146 508 112 486 108"/>' +
-      '<path class="cdraw" pathLength="1" d="M150 186C170 226 228 214 214 184C206 168 186 176 194 190"/>' +
-      '<path class="cdraw" pathLength="1" d="M450 186C430 226 372 214 386 184C394 168 414 176 406 190"/>' +
-      '<path class="cdraw" pathLength="1" d="M96 196C88 236 120 262 148 244M504 196C512 236 480 262 452 244"/>' +
-      '</g>' +
-      '<path d="M118 160Q300 46 482 160" fill="none" stroke="#3b2615" stroke-width="40" stroke-linecap="butt" class="cfade"/>' +
-      '<path id="cv-arc" d="M118 160Q300 46 482 160" fill="none" stroke="#f3e5c4" stroke-width="35" class="cfade"/>' +
-      '<path d="M118 160l-26 16l10-26z M482 160l26 16l-10-26z" fill="#f3e5c4" stroke="#3b2615" stroke-width="2" class="cfade"/>' +
-      '<text class="cv-ribbon cfade" dy="6"><textPath href="#cv-arc" startOffset="50%" text-anchor="middle">ITINERARIUM · DEBASHIS</textPath></text>' +
+      // engraved corner flourishes and the title ribbon
+      '<image href="' + ART + 'deco-corner.png" x="14" y="14" width="120" height="87" class="cv-art cfade"/>' +
+      '<image href="' + ART + 'deco-corner.png" x="0" y="0" width="120" height="87" class="cv-art cfade" transform="translate(586 14) scale(-1 1)"/>' +
+      '<image href="' + ART + 'deco-title.png" x="70" y="18" width="460" height="179" class="cv-art cfade"/>' +
+      '<path id="cv-arc" d="M196 170Q304 157 420 122" fill="none"/>' +
+      '<text class="cv-ribbon cfade" dy="5"><textPath href="#cv-arc" startOffset="50%" text-anchor="middle">ITINERARIUM \u00b7 DEBASHIS</textPath></text>' +
       // presenter
-      '<text x="300" y="262" class="cv-script cfade" font-size="58" text-anchor="middle">Mr.</text>' +
-      '<text x="300" y="310" class="cv-name cfade" text-anchor="middle">DEBASHIS MISHRA</text>' +
-      '<text x="300" y="340" class="cv-small cfade" text-anchor="middle">AI ENGINEER · SAMBALPUR TO VENICE</text>' +
-      '<text x="300" y="388" class="cv-script cfade" font-size="36" text-anchor="middle">is proud to present</text>' +
-      // a Venetian palazzo with its bell tower
-      '<g class="cv-ink cv-build">' +
-      '<path class="cdraw" pathLength="1" d="M120 650V384H160V650M116 384L140 334L164 384Z M128 400h24v20h-24z M140 334V318M134 322l6-6 6 6"/>' +
-      '<path class="cdraw" pathLength="1" d="M175 650V470H425V650M175 560H425"/>' +
-      '<path class="cdraw" pathLength="1" d="' + merlons + '"/>' +
-      '<path class="cdraw" pathLength="1" d="' + arches + '"/>' +
-      '<path class="cdraw" pathLength="1" d="' + arcade + '"/>' +
-      '<path class="cdraw" pathLength="1" d="M440 650V540H492V650M434 540L466 506L498 540Z M452 560h14v18h-14z"/>' +
-      '<path class="cdraw" pathLength="1" d="M90 668q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0M120 690q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>' +
-      '<path class="cdraw" pathLength="1" d="M210 708q90 18 180 0l12-10q-104 16-206 2z M352 700V650M346 650h12M352 650l-22 50"/>' +
-      '</g>' +
-      // the red ink blot with the title
-      '<path d="' + blot + '" class="cv-blot cfade"/>' +
-      '<circle cx="196" cy="512" r="7" class="cv-blot cfade"/><circle cx="410" cy="604" r="5" class="cv-blot cfade"/><circle cx="388" cy="486" r="3.5" class="cv-blot cfade"/>' +
-      '<text x="300" y="545" class="cv-title1 cfade" text-anchor="middle">The Enchanted</text>' +
-      '<text x="300" y="602" class="cv-title2 cfade" text-anchor="middle">MAP</text>' +
-      // flowing motto ribbons below
-      '<path id="cv-w1" d="M40 744C150 708 250 772 360 738S540 712 570 724" fill="none"/>' +
-      '<path id="cv-w2" d="M60 772C170 742 270 800 380 768S540 748 560 760" fill="none"/>' +
+      '<text x="300" y="236" class="cv-script cfade" font-size="50" text-anchor="middle">Mr.</text>' +
+      '<text x="300" y="274" class="cv-name cfade" text-anchor="middle">DEBASHIS MISHRA</text>' +
+      '<text x="300" y="297" class="cv-small cfade" text-anchor="middle">AI ENGINEER \u00b7 SAMBALPUR TO VENICE</text>' +
+      '<text x="300" y="330" class="cv-script cfade" font-size="30" text-anchor="middle">is proud to present</text>' +
+      // the citadel: the Campanile, St Mark's, Lingaraj and the Rialto in one ink drawing
+      '<image href="' + ART + 'citadel.png" x="12" y="350" width="576" height="410" class="cv-art cfade"/>' +
+      // red ink floods the open piazza, carrying the title
+      '<image href="' + ART + 'cover-blot.png" x="168" y="488" width="240" height="140" preserveAspectRatio="none" class="cfade"/>' +
+      '<text x="288" y="556" class="cv-title1 cfade" text-anchor="middle">The Enchanted</text>' +
+      '<text x="288" y="592" class="cv-title2 cfade" text-anchor="middle">MAP</text>' +
+      // the motto flows along the bottom like a ribbon of words
+      '<path id="cv-w1" d="M18 790C140 770 250 802 360 782S520 772 584 786" fill="none"/>' +
       '<text class="cv-motto cfade"><textPath href="#cv-w1">' + motto + motto + '</textPath></text>' +
-      '<text class="cv-motto cfade" opacity=".7"><textPath href="#cv-w2" startOffset="4%">' + motto + motto + '</textPath></text>' +
       '<g class="cv-steps"></g>' +
       '</svg>';
   }
@@ -522,7 +580,7 @@
     });
     // the second copy must not reuse the first copy's ids
     var second = halves[1];
-    ['cv-arc', 'cv-w1', 'cv-w2'].forEach(function (id) {
+    ['cv-arc', 'cv-w1'].forEach(function (id) {
       var n = second.querySelector('#' + id); if (!n) return;
       n.id = id + 'b';
       second.querySelectorAll('[href="#' + id + '"]').forEach(function (u) { u.setAttribute('href', '#' + id + 'b'); });
@@ -863,6 +921,7 @@
   // ---------- the scroll card ----------
   function openCard(id, side) {
     if (!S || S.card) return;
+    hideBubble();
     var p = BY[id], fresh = !visited.has(id);
     var card = el('section', 'mcard ' + (side || 'right'));
     card.setAttribute('aria-label', p.name);
@@ -886,6 +945,7 @@
     card.appendChild(top); card.appendChild(body); card.appendChild(bottom); card.appendChild(close);
     S.ui.appendChild(card);
     S.card = card;
+    p.node.classList.add('active');
 
     if (fresh) {
       visited.add(id);
@@ -914,6 +974,7 @@
   function closeCard() {
     if (!S || !S.card) return Promise.resolve();
     var card = S.card; S.card = null;
+    S.root.querySelectorAll('.place.active').forEach(function (n) { n.classList.remove('active'); });
     var body = card.querySelector('.mcard-body'), bottom = card.querySelectorAll('.rod')[1];
     var h = body.getBoundingClientRect().height;
     anim(bottom, [{ transform: 'translateY(0)' }, { transform: 'translateY(' + (-h + 10) + 'px)' }], { duration: 420, easing: 'cubic-bezier(.5,0,.75,0)' });
@@ -934,6 +995,7 @@
     var box = el('div', 'mletter-box');
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'A sealed letter');
     box.appendChild(el('div', 'mc-seal on', 'D'));
+    var pano = el('img', 'mletter-art'); pano.src = ART + 'finale-letter.png'; pano.alt = 'An opened letter with a wax seal, a quill and an inkpot'; box.appendChild(pano);
     box.appendChild(el('div', 'mc-year', 'All ' + PLACES.length + ' seals collected'));
     box.appendChild(el('h3', null, 'You explored every corner.'));
     box.appendChild(el('p', null, 'Thank you for travelling through my story, from Sishu Mandir in Dhanupali to the canals of Venice. If you would like to write the next chapter together, I would love to hear from you.'));

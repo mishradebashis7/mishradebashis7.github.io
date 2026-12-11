@@ -33,6 +33,9 @@ html.map-active .chat-box, html.map-active .back-to-top { visibility: hidden; }
 .map-root h2, .map-root h3, .map-root h4 { font-family: var(--display) !important; }
 .map-paper { position: absolute; inset: 0;
   background:
+    radial-gradient(circle at 70% 24%, rgba(110, 66, 24, .16) 0 26px, transparent 60px),
+    radial-gradient(circle at 26% 76%, transparent 0 40px, rgba(120, 78, 34, .16) 42px 46px, transparent 49px),
+    radial-gradient(ellipse at 92% 12%, rgba(90, 50, 18, .18), transparent 140px),
     radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(120, 72, 28, .28) 82%, rgba(70, 38, 12, .6) 100%),
     radial-gradient(circle at 84% 80%, transparent 0 52px, rgba(125, 82, 36, .20) 54px 59px, transparent 62px),
     radial-gradient(circle at 12% 18%, rgba(140, 92, 40, .14) 0 70px, transparent 120px),
@@ -87,7 +90,7 @@ html.map-active .chat-box, html.map-active .back-to-top { visibility: hidden; }
 .place .year { font-family: var(--hand); font-style: italic; font-size: 15px; fill: var(--ink-soft); text-anchor: middle; paint-order: stroke; stroke: #efdfba; stroke-width: 4px; }
 .place .hit { fill: transparent; }
 .place .dim { transition: opacity .4s; }
-.place:not(.visited) .dim { opacity: .62; }
+.place:not(.visited) .dim { opacity: .74; }
 .place:not(.visited):hover .dim, .place:not(.visited):focus-visible .dim { opacity: 1; }
 .place .focus-ring { fill: none; stroke: var(--gold); stroke-width: 2.5; opacity: 0; }
 .place:focus-visible .focus-ring { opacity: 1; }
@@ -252,7 +255,7 @@ html.map-active .chat-box, html.map-active .back-to-top { visibility: hidden; }
 
 /* ---------- the folded cover ---------- */
 .map-cover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 8; cursor: pointer; outline: none;
-  height: min(90vh, 133vw); aspect-ratio: 3 / 4; max-width: 96vw; perspective: 1800px; }
+  height: min(84vh, 125vw); aspect-ratio: 3 / 4; max-width: 94vw; perspective: 1800px; margin-top: -2vh; }
 .cover-half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; will-change: transform, opacity; backface-visibility: hidden;
   box-shadow: 0 30px 60px rgba(50, 30, 10, .35); }
 .cover-half.left { left: 0; transform-origin: 0 50%; border-radius: 4px 0 0 4px; }
@@ -269,13 +272,11 @@ html.map-active .chat-box, html.map-active .back-to-top { visibility: hidden; }
 .cover-face svg { width: 100%; height: 100%; display: block; }
 .map-cover:focus-visible .cover-half { outline: 3px solid var(--gold); outline-offset: -3px; }
 .cv-ink path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cv-build path { stroke-width: 1.7; }
 .map-cover .cdraw { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .map-cover.inking .cdraw { animation: m-draw 1.8s cubic-bezier(.45, 0, .2, 1) .25s forwards; }
-.map-cover .cv-build .cdraw { animation-delay: .7s; }
 .map-cover .cfade { opacity: 0; }
 .map-cover.inking .cfade { animation: m-fade 1s ease-out .9s forwards; }
-.cv-ribbon { font: 700 17px var(--display); letter-spacing: 3px; fill: var(--ink); }
+.cv-ribbon { font: 700 10.5px var(--display); letter-spacing: 1.6px; fill: var(--ink); }
 .cv-script { font-family: "Pinyon Script", "IM Fell English", cursive; fill: var(--ink); }
 .cv-name { font: 700 37px var(--display); letter-spacing: 1px; fill: var(--ink); }
 .cv-small { font: 700 13px var(--display); letter-spacing: 4px; fill: var(--ink-soft); }
@@ -289,8 +290,53 @@ html.map-active .chat-box, html.map-active .back-to-top { visibility: hidden; }
   clip-path: inset(0 100% 0 0); }
 .cover-spell.on { animation: m-write 1.2s steps(26, end) forwards; }
 @keyframes m-write { to { clip-path: inset(0 0 0 0); } }
-.cover-hint { position: absolute; left: 50%; bottom: 3.5vh; transform: translateX(-50%); z-index: 9; pointer-events: none; padding: 9px 18px; border-radius: 999px;
+.cover-hint { position: absolute; left: 50%; bottom: 2.2vh; transform: translateX(-50%); z-index: 9; pointer-events: none; padding: 9px 18px; border-radius: 999px;
   font: 700 12.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: #f6e7c4; background: rgba(59, 38, 21, .85);
   box-shadow: 0 6px 18px rgba(40, 20, 5, .35); white-space: nowrap; animation: m-hint 1.8s ease-in-out infinite; }
 @keyframes m-hint { 0%, 100% { box-shadow: 0 6px 18px rgba(40, 20, 5, .35), 0 0 0 0 rgba(212, 174, 98, .55); } 50% { box-shadow: 0 6px 18px rgba(40, 20, 5, .35), 0 0 0 10px rgba(212, 174, 98, 0); } }
 @media (prefers-reduced-motion: reduce) { .cover-hint, .cv-fp { animation: none; } .cover-spell { clip-path: none; } }
+
+.cv-tag { font: 700 10px var(--display); letter-spacing: 3px; fill: var(--ink-soft); }
+
+/* landmark vignettes on the map */
+.place .dark { fill: var(--ink); }
+.place .red { fill: none; stroke: #9e1f1f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.place .hatch { fill: none; stroke: var(--ink); stroke-width: .9; opacity: .5; }
+.place .rotor { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: m-rotor .14s linear infinite alternate; }
+@keyframes m-rotor { to { transform: scaleX(.2); } }
+.place .drone { transform-box: fill-box; transform-origin: center; animation: m-hover 2.6s ease-in-out infinite; }
+@keyframes m-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .place .rotor, .place .drone { animation: none; } }
+
+/* old-map ornament */
+.m-script { font-family: var(--hand); font-style: italic; font-size: 11px; fill: #3f2814; opacity: .55; --o: .55; letter-spacing: .3px; }
+.m-splat circle { fill: #6b2a1a; opacity: .5; }
+.m-coast { stroke: #2e1c0e; }
+
+/* antique ink art */
+.cv-art { opacity: .95; }
+.map-cover .cv-art.cfade { --o: .95; }
+.place .ink-art { opacity: .92; }
+.m-credit { font-family: var(--hand); font-style: italic; font-size: 10.5px; fill: var(--ink-soft); opacity: .75; --o: .75; }
+.mletter-art { display: block; width: 100%; max-height: 150px; object-fit: contain; margin: 4px 0 6px; opacity: .9; }
+
+/* the cover citadel */
+.cv-title1 { font-size: 22px; }
+.cv-title2 { font-size: 34px; letter-spacing: 5px; }
+.cv-motto { font-size: 10.5px; }
+
+/* generated ink art */
+.deco-art { opacity: .95; }
+.sea-tex { opacity: .13; --o: .13; pointer-events: none; }
+.scene { opacity: .85; --o: .85; pointer-events: none; }
+.scene-cap { opacity: .8; --o: .8; }
+.terrain { opacity: .38; --o: .38; pointer-events: none; }
+.m-title-name { font-family: "IM Fell English", Georgia, serif; font-size: 25px; fill: var(--ink); }
+.m-title-kicker { font: 700 10px var(--display); letter-spacing: 3px; fill: var(--ink); }
+
+/* the place being read grows when the camera zooms in */
+.place .bob { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.place.active .bob { transform: scale(1.3); }
+.place.active .name, .place.active .year { opacity: 0; transition: opacity .3s; }
+
+.cv-blot-rim { fill: #5e0b15; opacity: .55; }
