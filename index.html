@@ -267,6 +267,48 @@
         transform: translateY(0);
     }
 
+    /* Library trigger on the logo */
+    #lib-trigger { position: relative; display: inline-block; }
+    #lib-trigger::after { content: ""; position: absolute; right: -12px; top: 6px; width: 6px; height: 6px; border-radius: 50%;
+      background: #ffd27a; box-shadow: 0 0 8px 2px rgba(255, 196, 90, .7); animation: lib-twinkle 2.4s ease-in-out infinite; }
+    @keyframes lib-twinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+    .lib-hint { position: absolute; left: 0; top: 100%; margin-top: 4px; white-space: nowrap; font-size: 12px; font-weight: 500;
+      letter-spacing: .08em; color: #ffd27a; opacity: 0; transform: translateY(-4px); transition: opacity .3s, transform .3s; pointer-events: none; }
+    #lib-trigger:hover .lib-hint, #lib-trigger:focus-visible .lib-hint { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { #lib-trigger::after { animation: none; opacity: .8; } }
+
+    /* "Explore my world" entry points */
+    .explore-wrap { position: relative; display: inline-block; margin-top: 34px; }
+    .btn-explore { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; border-radius: 999px;
+      font-weight: 600; font-size: 1.05rem; letter-spacing: .02em; color: #2b1a08; text-decoration: none;
+      background: linear-gradient(135deg, #ffe7a8, #f4c35f 45%, #d99a2b); box-shadow: 0 8px 28px rgba(255, 180, 60, .35), inset 0 1px 0 rgba(255,255,255,.6);
+      transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s; overflow: hidden; }
+    .btn-explore::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-20deg);
+      animation: explore-shine 3.6s ease-in-out infinite; }
+    @keyframes explore-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+    .btn-explore:hover { color: #2b1a08; transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 36px rgba(255, 180, 60, .5), inset 0 1px 0 rgba(255,255,255,.6); }
+    .btn-explore .spark { font-size: 1.1rem; }
+    .btn-explore .tag { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; padding: 3px 8px; border-radius: 999px; background: rgba(43, 26, 8, .14); }
+    .explore-tip { position: absolute; left: calc(100% + 16px); top: 50%; transform: translateY(-50%); z-index: 3; width: 230px;
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 16px; border-radius: 10px; font-size: .9rem; color: #3b2615; text-align: left;
+      background: #f3e3bf; box-shadow: 0 10px 30px rgba(0,0,0,.35); animation: tip-in .5s cubic-bezier(.22,1,.36,1); }
+    .explore-tip::before { content: ""; position: absolute; left: -7px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-left: 0; border-right-color: #f3e3bf; }
+    .explore-tip button { border: 0; background: rgba(59, 38, 21, .1); color: #3b2615; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; }
+    @keyframes tip-in { from { opacity: 0; transform: translate(8px, -50%); } to { opacity: 1; transform: translate(0, -50%); } }
+    @media (max-width: 991px) { .explore-tip { display: none !important; } }
+    .book-spot { position: absolute; z-index: 2; width: 120px; height: 120px; margin: -60px 0 0 -60px; padding: 0; border: 0; background: none; cursor: pointer; transition: opacity .4s; }
+    .book-spot-glow { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 214, 130, .55), rgba(255, 180, 70, .18) 45%, transparent 70%); animation: spot-pulse 2.6s ease-in-out infinite; }
+    @keyframes spot-pulse { 0%, 100% { transform: scale(.85); opacity: .65; } 50% { transform: scale(1.12); opacity: 1; } }
+    .book-spot-label { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -6px); white-space: nowrap; font-size: .8rem; font-weight: 600;
+      letter-spacing: .08em; color: #ffd98a; text-shadow: 0 1px 6px rgba(0,0,0,.8); opacity: .85; transition: opacity .3s, transform .3s; }
+    .book-spot:hover .book-spot-label, .book-spot:focus-visible .book-spot-label { opacity: 1; transform: translate(-50%, 0); }
+    .book-spot.is-hidden { opacity: 0; pointer-events: none; }
+    @media (max-width: 768px) { .book-spot { display: none; } .btn-explore { padding: 12px 22px; font-size: 1rem; white-space: nowrap; } }
+    @media (max-width: 480px) { .btn-explore .tag { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .btn-explore::before, .book-spot-glow { animation: none; } }
+
     /* 5. Projects */
     .project-card { display: flex; flex-direction: column; width: 100%; padding: 0; overflow: hidden; border-radius: 15px; }
     .project-card .work-img { height: 210px; }
@@ -289,7 +331,7 @@
   <header id="header" class="fixed-top">
     <div class="container d-flex align-items-center justify-content-between">
 
-      <h1 class="logo"><a href="index.html">Portfolio</a></h1>
+      <h1 class="logo"><a href="index.html" id="lib-trigger" class="js-open-map" title="Explore the interactive map" aria-label="Debashis.AI: explore the interactive map">Debashis.AI<span class="lib-hint" aria-hidden="true">✦ explore the map</span></a></h1>
 
       <nav id="navbar" class="navbar">
         <ul>
@@ -316,6 +358,10 @@
   
   <div id="hero" class="hero route bg-image" style="background-image: url(assets/img/BGimage.jpg)">
     <div class="overlay-itro"></div>
+    <button type="button" class="book-spot js-open-map" id="book-spot" aria-label="Step inside the book: open the interactive map" hidden>
+      <span class="book-spot-glow" aria-hidden="true"></span>
+      <span class="book-spot-label">✦ Step inside</span>
+    </button>
     <div class="hero-content display-table">
       <div class="table-cell">
         <div class="container">
@@ -323,7 +369,17 @@
           <p class="hero-subtitle"><span class="typed" data-typed-items="AI Engineer, Java Developer, Data Scientist, Researcher"></span></p>
           <p class="hero-subtitle" style="font-size: 1.1rem; margin-top: 10px;">Open to AI/ML internships &middot; Venice, Italy</p>
 
-          <div style="margin-top: 50px;">
+          <div class="explore-wrap">
+            <a href="#" class="btn-explore js-open-map" role="button">
+              <span class="spark" aria-hidden="true">✦</span> Explore my world <span class="tag">interactive map</span>
+            </a>
+            <div class="explore-tip" id="explore-tip" role="status" hidden>
+              <span>New: explore my portfolio as an interactive map game</span>
+              <button type="button" id="explore-tip-close" aria-label="Dismiss tip">&times;</button>
+            </div>
+          </div>
+
+          <div style="margin-top: 26px;">
               <a href="#about" class="btn btn-primary btn js-scroll px-4" role="button">Know More</a>
 
               <a href="#work" class="btn btn-outline-light btn js-scroll px-4" role="button" style="margin-left: 10px;">Projects</a>
@@ -771,6 +827,66 @@
   <script src="assets/vendor/typed.js/typed.min.js"></script>
 
   <script src="assets/js/main.js"></script>
+
+  <script>
+    // Interactive map: its code and fonts load only when someone asks for it,
+    // so visitors on slow connections get the normal site with no extra cost.
+    (function () {
+      var loading = null;
+      function loadMap() {
+        if (loading) return loading;
+        loading = new Promise(function (resolve, reject) {
+          var css = document.createElement('link');
+          css.rel = 'stylesheet'; css.href = 'assets/map/map.css';
+          document.head.appendChild(css);
+          var js = document.createElement('script');
+          js.src = 'assets/map/map.js'; js.onload = resolve; js.onerror = reject;
+          document.body.appendChild(js);
+        });
+        return loading;
+      }
+      document.querySelectorAll('.js-open-map').forEach(function (t) {
+        // start fetching as soon as the visitor shows intent, so the click feels instant
+        t.addEventListener('pointerenter', loadMap, { once: true });
+        t.addEventListener('focus', loadMap, { once: true });
+        t.addEventListener('click', function (e) {
+          e.preventDefault();
+          hideTip(true);
+          loadMap().then(function () { window.DebMap.enter(); }).catch(function () { loading = null; });
+        });
+      });
+
+      // Glowing hotspot on the open book in the desk photo
+      var hero = document.getElementById('hero');
+      var spot = document.getElementById('book-spot');
+      var BOOK = { x: 0.305, y: 0.654, iw: 564, ih: 752 };
+      function placeSpot() {
+        var r = hero.getBoundingClientRect();
+        var fixed = getComputedStyle(hero).backgroundAttachment === 'fixed';
+        var w = fixed ? window.innerWidth : r.width, h = fixed ? window.innerHeight : r.height;
+        var s = Math.max(w / BOOK.iw, h / BOOK.ih);
+        var x = (w - BOOK.iw * s) / 2 + BOOK.x * BOOK.iw * s;
+        var y = (h - BOOK.ih * s) / 2 + BOOK.y * BOOK.ih * s;
+        spot.style.left = x + 'px';
+        spot.style.top = y + 'px';
+        spot.hidden = false;
+      }
+      placeSpot();
+      window.addEventListener('resize', placeSpot);
+      window.addEventListener('scroll', function () { spot.classList.toggle('is-hidden', window.scrollY > 60); }, { passive: true });
+
+      // One-time tip for first-time visitors
+      var tip = document.getElementById('explore-tip');
+      var seen = false;
+      try { seen = localStorage.getItem('debmap-tip') === '1'; } catch (e) {}
+      function hideTip(remember) {
+        tip.hidden = true;
+        if (remember) { try { localStorage.setItem('debmap-tip', '1'); } catch (e) {} }
+      }
+      document.getElementById('explore-tip-close').addEventListener('click', function () { hideTip(true); });
+      if (!seen) setTimeout(function () { if (window.scrollY < 200) tip.hidden = false; }, 4000);
+    })();
+  </script>
 
   <script>
     const knowledgeBase = {
